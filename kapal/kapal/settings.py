@@ -163,19 +163,20 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 # Media files (user uploads) - Supabase Storage
 # Supabase Storage menggunakan S3-compatible API
 SUPABASE_URL = os.environ.get('SUPABASE_URL', '')
+SUPABASE_S3_ENDPOINT = os.environ.get('SUPABASE_S3_ENDPOINT', '')
 SUPABASE_STORAGE_BUCKET = os.environ.get('SUPABASE_STORAGE_BUCKET', 'media')
 
-if SUPABASE_URL:
-    # Production: gunakan Supabase Storage
+if SUPABASE_S3_ENDPOINT:
+    # Production: gunakan Supabase Storage dengan S3 credentials
     STORAGES = {
         "default": {
             "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
             "OPTIONS": {
-                "access_key": os.environ.get('SUPABASE_SERVICE_KEY', ''),
-                "secret_key": os.environ.get('SUPABASE_SERVICE_KEY', ''),
+                "access_key": os.environ.get('AWS_ACCESS_KEY_ID', ''),
+                "secret_key": os.environ.get('AWS_SECRET_ACCESS_KEY', ''),
                 "bucket_name": SUPABASE_STORAGE_BUCKET,
-                "endpoint_url": f"{SUPABASE_URL}/storage/v1/s3",
-                "region_name": "ap-southeast-1",
+                "endpoint_url": SUPABASE_S3_ENDPOINT,
+                "region_name": os.environ.get('SUPABASE_S3_REGION', 'ap-southeast-1'),
                 "default_acl": "public-read",
                 "querystring_auth": False,
             },
