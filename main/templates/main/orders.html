@@ -1,83 +1,167 @@
 {% extends "main/base.html" %}
 {% block title %}Riwayat Pesanan{% endblock %}
 {% block content %}
-<div class="max-w-5xl mx-auto">
-  <div class="flex items-center justify-between mb-4">
-    <h2 class="text-2xl font-bold text-blue-700">Riwayat Pesanan</h2>
-    <a href="{% url 'pemesanan' %}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-      + Pesan Tiket
+<div class="max-w-5xl mx-auto px-2 sm:px-4">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800">Riwayat Pesanan</h2>
+    <a href="{% url 'pemesanan' %}"
+      class="inline-flex items-center justify-center bg-sky-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-sky-700 transition shadow-lg shadow-sky-200">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Pesan Tiket
     </a>
   </div>
 
-  <div class="bg-white rounded-lg shadow overflow-x-auto">
-    <table class="min-w-full">
-      <thead class="bg-gray-50 text-gray-600 text-sm">
-        <tr>
-          <th class="p-3 text-left">Tanggal</th>
-          <th class="p-3 text-left">Rute</th>
-          <th class="p-3 text-left">Kapal</th>
-          <th class="p-3 text-left">Harga (Sistem)</th>
-          <th class="p-3 text-left">Nominal Midtrans</th>
-          <th class="p-3 text-left">Status</th>
-          <th class="p-3 text-left">Aksi</th>
-        </tr>
-      </thead>
-      <tbody class="text-sm">
-        {% for row in items %}
-        {% with p=row.obj %}
-        <tr class="border-t">
-          <td class="p-3 whitespace-nowrap">
-            {{ p.tanggal|date:"d-m-Y" }}<br>
-            <span class="text-xs text-gray-500">dibuat {{ p.created_at|date:"d-m-Y H:i" }}</span>
-          </td>
-          <td class="p-3">{{ p.berangkat }} → {{ p.tujuan }}</td>
-          <td class="p-3">{{ p.kapal.nama }}</td>
-          <td class="p-3">Rp 
-            {% if p.harga %}{{ p.harga }}{% else %}{# fallback kalau tidak simpan harga #}
-              {{ row.gross|default:"—" }}
-            {% endif %}
-          </td>
-          <td class="p-3">Rp {{ row.gross|default:"—" }}</td>
-          <td class="p-3">
-            {% if row.status in "settlement capture" %}
-              <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-700">Lunas</span>
-            {% elif row.status == "pending" %}
-              <span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-700">Pending</span>
-            {% elif row.status == "belum bayar" %}
-              <span class="px-2 py-1 text-xs rounded bg-gray-100 text-gray-700">Belum bayar</span>
-            {% else %}
-              <span class="px-2 py-1 text-xs rounded bg-red-100 text-red-700">{{ row.status }}</span>
-            {% endif %}
-          </td>
-          <td class="p-3 space-x-2">
-            {% if row.status in "settlement capture" %}
-              <a class="text-blue-700 underline" href="{% url 'cetak_tiket' p.id %}">Cetak Tiket</a>
-            {% elif row.status == "pending" or row.status == "belum bayar" %}
-              <a class="text-blue-700 underline" href="{% url 'payment_pay' p.id %}">Bayar</a>
-            {% else %}
-              <a class="text-blue-700 underline" href="{% url 'payment_pay' p.id %}">Coba Bayar Lagi</a>
-            {% endif %}
-            {% if row.order_id %}
-              <span class="text-xs text-gray-500">#{{ row.order_id }}</span>
-            {% endif %}
-          </td>
-        </tr>
-        {% endwith %}
-        {% empty %}
-        <tr><td colspan="7" class="p-6 text-center text-gray-500">Belum ada pesanan.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+  <!-- Mobile Card View (visible on small screens) -->
+  <div class="block sm:hidden space-y-4">
+    {% for row in items %}
+    {% with p=row.obj %}
+    <div class="bg-white rounded-xl shadow-md p-4 border-l-4 
+      {% if row.status in 'settlement capture' %}border-green-500
+      {% elif row.status == 'pending' %}border-yellow-500
+      {% else %}border-gray-300{% endif %}">
+
+      <div class="flex justify-between items-start mb-3">
+        <div>
+          <p class="text-lg font-bold text-gray-800">{{ p.berangkat }} → {{ p.tujuan }}</p>
+          <p class="text-sm text-gray-500">{{ p.kapal.nama }}</p>
+        </div>
+        {% if row.status in "settlement capture" %}
+        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700">Lunas</span>
+        {% elif row.status == "pending" %}
+        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700">Pending</span>
+        {% elif row.status == "belum bayar" %}
+        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-700">Belum bayar</span>
+        {% else %}
+        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-700">{{ row.status }}</span>
+        {% endif %}
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-sm mb-3">
+        <div>
+          <p class="text-gray-500">Tanggal</p>
+          <p class="font-medium text-gray-800">{{ p.tanggal|date:"d M Y" }}</p>
+        </div>
+        <div>
+          <p class="text-gray-500">Harga</p>
+          <p class="font-medium text-gray-800">Rp {% if p.harga %}{{ p.harga }}{% else %}{{ row.gross|default:"—" }}{%
+            endif %}</p>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        {% if row.status in "settlement capture" %}
+        <a href="{% url 'cetak_tiket' p.id %}"
+          class="flex-1 text-center bg-sky-600 text-white py-2 rounded-lg font-medium hover:bg-sky-700 transition">
+          Cetak Tiket
+        </a>
+        {% elif row.status == "pending" or row.status == "belum bayar" %}
+        <a href="{% url 'payment_pay' p.id %}"
+          class="flex-1 text-center bg-green-600 text-white py-2 rounded-lg font-medium hover:bg-green-700 transition">
+          Bayar
+        </a>
+        {% else %}
+        <a href="{% url 'payment_pay' p.id %}"
+          class="flex-1 text-center bg-gray-600 text-white py-2 rounded-lg font-medium hover:bg-gray-700 transition">
+          Coba Lagi
+        </a>
+        {% endif %}
+      </div>
+    </div>
+    {% endwith %}
+    {% empty %}
+    <div class="bg-white rounded-xl shadow p-8 text-center">
+      <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+      </svg>
+      <p class="text-gray-500">Belum ada pesanan.</p>
+      <a href="{% url 'pemesanan' %}" class="inline-block mt-4 text-sky-600 font-medium hover:underline">Pesan tiket
+        sekarang →</a>
+    </div>
+    {% endfor %}
   </div>
 
+  <!-- Desktop Table View (hidden on small screens) -->
+  <div class="hidden sm:block bg-white rounded-xl shadow-lg overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full">
+        <thead class="bg-gray-50 text-gray-600 text-sm">
+          <tr>
+            <th class="p-4 text-left font-semibold">Tanggal</th>
+            <th class="p-4 text-left font-semibold">Rute</th>
+            <th class="p-4 text-left font-semibold">Kapal</th>
+            <th class="p-4 text-left font-semibold">Harga</th>
+            <th class="p-4 text-left font-semibold">Status</th>
+            <th class="p-4 text-left font-semibold">Aksi</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm divide-y divide-gray-100">
+          {% for row in items %}
+          {% with p=row.obj %}
+          <tr class="hover:bg-gray-50 transition">
+            <td class="p-4 whitespace-nowrap">
+              <p class="font-medium text-gray-800">{{ p.tanggal|date:"d M Y" }}</p>
+              <p class="text-xs text-gray-500">{{ p.created_at|date:"H:i" }}</p>
+            </td>
+            <td class="p-4">
+              <p class="font-medium text-gray-800">{{ p.berangkat }} → {{ p.tujuan }}</p>
+            </td>
+            <td class="p-4 text-gray-600">{{ p.kapal.nama }}</td>
+            <td class="p-4 font-medium text-gray-800">
+              Rp {% if p.harga %}{{ p.harga }}{% else %}{{ row.gross|default:"—" }}{% endif %}
+            </td>
+            <td class="p-4">
+              {% if row.status in "settlement capture" %}
+              <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700">Lunas</span>
+              {% elif row.status == "pending" %}
+              <span class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700">Pending</span>
+              {% elif row.status == "belum bayar" %}
+              <span class="px-3 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-700">Belum bayar</span>
+              {% else %}
+              <span class="px-3 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-700">{{ row.status }}</span>
+              {% endif %}
+            </td>
+            <td class="p-4">
+              {% if row.status in "settlement capture" %}
+              <a class="text-sky-600 hover:text-sky-700 font-medium" href="{% url 'cetak_tiket' p.id %}">Cetak Tiket</a>
+              {% elif row.status == "pending" or row.status == "belum bayar" %}
+              <a class="text-green-600 hover:text-green-700 font-medium" href="{% url 'payment_pay' p.id %}">Bayar</a>
+              {% else %}
+              <a class="text-gray-600 hover:text-gray-700 font-medium" href="{% url 'payment_pay' p.id %}">Coba Lagi</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endwith %}
+          {% empty %}
+          <tr>
+            <td colspan="6" class="p-8 text-center text-gray-500">Belum ada pesanan.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination -->
   {% if page_obj.has_other_pages %}
-  <div class="mt-4 flex justify-center gap-2">
+  <div class="mt-6 flex justify-center gap-2">
     {% if page_obj.has_previous %}
-      <a class="px-3 py-1 border rounded" href="?page={{ page_obj.previous_page_number }}">«</a>
+    <a class="px-4 py-2 bg-white border rounded-lg shadow-sm hover:bg-gray-50 transition"
+      href="?page={{ page_obj.previous_page_number }}">
+      ← Prev
+    </a>
     {% endif %}
-    <span class="px-3 py-1 border rounded bg-gray-100">Hal {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    <span class="px-4 py-2 bg-sky-600 text-white rounded-lg font-medium">
+      {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+    </span>
     {% if page_obj.has_next %}
-      <a class="px-3 py-1 border rounded" href="?page={{ page_obj.next_page_number }}">»</a>
+    <a class="px-4 py-2 bg-white border rounded-lg shadow-sm hover:bg-gray-50 transition"
+      href="?page={{ page_obj.next_page_number }}">
+      Next →
+    </a>
     {% endif %}
   </div>
   {% endif %}

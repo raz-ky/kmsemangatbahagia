@@ -2,63 +2,99 @@
 {% block title %}Pembayaran{% endblock %}
 
 {% block content %}
-<div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow space-y-3">
-  <h2 class="text-2xl font-bold text-blue-700">Pembayaran Tiket</h2>
+<div class="max-w-xl mx-auto px-4">
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-sky-600 to-sky-700 p-6 text-white">
+      <div class="flex items-center gap-3 mb-2">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+        </svg>
+        <h2 class="text-xl sm:text-2xl font-bold">Pembayaran Tiket</h2>
+      </div>
+      <p class="text-sky-100 text-sm">Order ID: {{ payment.order_id }}</p>
+    </div>
 
-  <div class="text-sm text-gray-700">
-    <p>Order: <strong>{{ payment.order_id }}</strong></p>
-    <ul class="mt-2 list-disc list-inside">
-      <li>Nama: {{ pemesanan.nama }}</li>
-      <li>Rute: {{ pemesanan.berangkat }} → {{ pemesanan.tujuan }}</li>
-      <li>Kapal: {{ pemesanan.kapal.nama }}</li>
-      <li>Tanggal: {{ pemesanan.tanggal|date:"d-m-Y" }}</li>
-      <li>Harga: Rp {{ harga|default:payment.gross_amount }}</li>
-    </ul>
+    <!-- Detail Pemesanan -->
+    <div class="p-6 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-sm text-gray-500 mb-1">Nama Penumpang</p>
+          <p class="font-semibold text-gray-800">{{ pemesanan.nama }}</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-sm text-gray-500 mb-1">Tanggal</p>
+          <p class="font-semibold text-gray-800">{{ pemesanan.tanggal|date:"d M Y" }}</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-sm text-gray-500 mb-1">Rute</p>
+          <p class="font-semibold text-gray-800">{{ pemesanan.berangkat }} → {{ pemesanan.tujuan }}</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-sm text-gray-500 mb-1">Kapal</p>
+          <p class="font-semibold text-gray-800">{{ pemesanan.kapal.nama }}</p>
+        </div>
+      </div>
+
+      <!-- Harga -->
+      <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-4 text-center">
+        <p class="text-sm text-sky-600 mb-1">Total Pembayaran</p>
+        <p class="text-3xl font-bold text-sky-700">Rp {{ harga|default:payment.gross_amount }}</p>
+      </div>
+
+      <!-- Tombol Bayar -->
+      <button id="pay-btn"
+        class="w-full bg-green-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-green-700 transition transform hover:scale-[1.02] shadow-lg shadow-green-200 flex items-center justify-center gap-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Bayar Sekarang
+      </button>
+
+      {% if payment.snap_redirect_url %}
+      <a href="{{ payment.snap_redirect_url }}"
+        class="block w-full text-center text-sky-600 hover:text-sky-700 font-medium py-2">
+        Atau buka halaman pembayaran →
+      </a>
+      {% endif %}
+
+      <p class="text-xs text-gray-500 text-center">
+        * Jika pop-up tidak muncul, klik tombol "Bayar Sekarang" atau link di atas.
+      </p>
+    </div>
   </div>
-
-  <div class="flex items-center gap-3">
-    <button id="pay-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-      Bayar Sekarang
-    </button>
-    {% if payment.snap_redirect_url %}
-      <a href="{{ payment.snap_redirect_url }}" class="text-blue-700 underline">Buka halaman pembayaran</a>
-    {% endif %}
-  </div>
-
-  <p class="text-xs text-gray-500 mt-2">
-    * Jika pop-up tidak muncul, klik tombol “Bayar Sekarang” atau link di atas.
-  </p>
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script src="{{ snap_js }}" data-client-key="{{ client_key }}"></script>
+<script>
+  (function () {
+    const token = "{{ payment.snap_token }}";
+    const btn = document.getElementById("pay-btn");
 
-  <script>
-    (function(){
-      const token = "{{ payment.snap_token }}";
-      const btn = document.getElementById("pay-btn");
+    function openSnap() {
+      window.snap.pay(token, {
+        onSuccess: function (result) {
+          window.location.href = "{% url 'payment_finish' pemesanan.id %}";
+        },
+        onPending: function (result) {
+          window.location.href = "{% url 'payment_finish' pemesanan.id %}";
+        },
+        onError: function (result) {
+          window.location.href = "{% url 'payment_finish' pemesanan.id %}";
+        },
+        onClose: function () {
+          // User menutup popup tanpa menyelesaikan pembayaran
+        }
+      });
+    }
 
-      function openSnap(){
-        window.snap.pay(token, {
-          onSuccess: function (result) {
-            window.location.href = "{% url 'payment_finish' pemesanan.id %}";
-          },
-          onPending: function (result) {
-            window.location.href = "{% url 'payment_finish' pemesanan.id %}";
-          },
-          onError: function (result) {
-            window.location.href = "{% url 'payment_finish' pemesanan.id %}";
-          },
-          onClose: function () {
-            // User menutup popup tanpa menyelesaikan pembayaran
-          }
-        });
-      }
-
-      btn && btn.addEventListener("click", openSnap);
-      // buka otomatis setelah halaman siap
-      window.addEventListener("load", () => setTimeout(openSnap, 300));
-    })();
-  </script>
+    btn && btn.addEventListener("click", openSnap);
+    // buka otomatis setelah halaman siap
+    window.addEventListener("load", () => setTimeout(openSnap, 300));
+  })();
+</script>
 {% endblock %}

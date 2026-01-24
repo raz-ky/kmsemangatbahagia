@@ -2,74 +2,112 @@
 {% block title %}Validasi Tiket{% endblock %}
 
 {% block content %}
-<div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow">
-  <h2 class="text-2xl font-bold text-blue-700 mb-4">Cek Keaslian Tiket</h2>
-  <p class="text-gray-600 mb-6">Masukkan kode tiket yang tertera di PDF untuk memvalidasi data pemesanan.</p>
-
-  <form method="post" class="flex gap-2 mb-6">
-    {% csrf_token %}
-    <input 
-      type="text" 
-      name="kode_tiket" 
-      value="{{ kode_tiket_input }}"
-      placeholder="Contoh: TK-20251101-00005"
-      class="flex-grow border rounded p-2 focus:ring-blue-500 focus:border-blue-500 uppercase"
-      required>
-    <button type="submit" class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
-      Cek
-    </button>
-  </form>
-
-  {% if error %}
-    <div class="border-l-4 border-red-500 bg-red-50 p-4">
-      <h3 class="font-bold text-red-700">❌ Gagal Validasi</h3>
-      <p class="text-red-600">{{ error }}</p>
-    </div>
-  {% endif %}
-
-  {% if pemesanan %}
-    <div class="border-l-4 border-{{ status_color }}-500 bg-{{ status_color }}-50 p-4">
-      <h3 class="font-bold text-{{ status_color }}-700">
-        {% if status_color == 'green' %}
-          ✅ Tiket Asli dan Ditemukan
-        {% else %}
-          ⚠️ Tiket Ditemukan, Periksa Status
-        {% endif %}
-      </h3>
-      <p class="text-{{ status_color }}-600">Data berikut terdaftar di database kami.</p>
+<div class="max-w-2xl mx-auto px-4">
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-sky-600 to-sky-700 p-6 text-white text-center">
+      <svg class="w-12 h-12 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+          d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+      <h2 class="text-xl sm:text-2xl font-bold">Cek Keaslian Tiket</h2>
+      <p class="text-sky-100 text-sm mt-1">Masukkan kode tiket untuk memvalidasi</p>
     </div>
 
-    <div class="border rounded-lg overflow-hidden mt-4">
-      <table class="min-w-full">
-        <tbody class="divide-y divide-gray-200">
-          <tr class="bg-gray-50">
-            <td class="p-3 font-medium text-gray-500 w-1/3">Kode Tiket</td>
-            <td class="p-3 font-mono text-gray-900">{{ kode_tiket_input }}</td>
-          </tr>
-          <tr>
-            <td class="p-3 font-medium text-gray-500">Nama Penumpang</td>
-            <td class="p-3 font-bold text-gray-900">{{ pemesanan.nama }}</td>
-          </tr>
-          <tr>
-            <td class="p-3 font-medium text-gray-500">Rute</td>
-            <td class="p-3 text-gray-900">{{ pemesanan.berangkat }} → {{ pemesanan.tujuan }}</td>
-          </tr>
-          <tr>
-            <td class="p-3 font-medium text-gray-500">Kapal</td>
-            <td class="p-3 text-gray-900">{{ pemesanan.kapal.nama }}</td>
-          </tr>
-          <tr>
-            <td class="p-3 font-medium text-gray-500">Tanggal Berangkat</td>
-            <td class="p-3 text-gray-900">{{ pemesanan.tanggal|date:"d F Y" }}</td>
-          </tr>
-          <tr class="bg-gray-50">
-            <td class="p-3 font-medium text-gray-500">Status Pembayaran</td>
-            <td class="p-3 font-bold text-{{ status_color }}-600">{{ payment_status }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  {% endif %}
+    <!-- Form -->
+    <div class="p-6">
+      <form method="post" class="flex flex-col sm:flex-row gap-3 mb-6">
+        {% csrf_token %}
+        <input type="text" name="kode_tiket" value="{{ kode_tiket_input }}" placeholder="TK-20251101-00005"
+          class="flex-grow px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition text-base uppercase font-mono"
+          required>
+        <button type="submit"
+          class="bg-sky-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-sky-700 transition whitespace-nowrap">
+          Cek Tiket
+        </button>
+      </form>
 
+      <!-- Error State -->
+      {% if error %}
+      <div class="bg-red-50 border-l-4 border-red-500 rounded-xl p-4 mb-4">
+        <div class="flex items-start gap-3">
+          <svg class="w-6 h-6 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <h3 class="font-bold text-red-700">Gagal Validasi</h3>
+            <p class="text-red-600 text-sm">{{ error }}</p>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Success State -->
+      {% if pemesanan %}
+      <div
+        class="{% if status_color == 'green' %}bg-green-50 border-green-500{% elif status_color == 'yellow' %}bg-yellow-50 border-yellow-500{% else %}bg-red-50 border-red-500{% endif %} border-l-4 rounded-xl p-4 mb-4">
+        <div class="flex items-start gap-3">
+          {% if status_color == 'green' %}
+          <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {% else %}
+          <svg
+            class="w-6 h-6 {% if status_color == 'yellow' %}text-yellow-500{% else %}text-red-500{% endif %} flex-shrink-0"
+            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          {% endif %}
+          <div>
+            <h3
+              class="font-bold {% if status_color == 'green' %}text-green-700{% elif status_color == 'yellow' %}text-yellow-700{% else %}text-red-700{% endif %}">
+              {% if status_color == 'green' %}Tiket Valid{% else %}Periksa Status{% endif %}
+            </h3>
+            <p
+              class="{% if status_color == 'green' %}text-green-600{% elif status_color == 'yellow' %}text-yellow-600{% else %}text-red-600{% endif %} text-sm">
+              Data terdaftar di database kami.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail Tiket -->
+      <div class="space-y-3">
+        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+          <span class="text-gray-500">Kode Tiket</span>
+          <span class="font-mono font-semibold text-gray-800">{{ kode_tiket_input }}</span>
+        </div>
+        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+          <span class="text-gray-500">Nama</span>
+          <span class="font-semibold text-gray-800">{{ pemesanan.nama }}</span>
+        </div>
+        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+          <span class="text-gray-500">Rute</span>
+          <span class="font-semibold text-gray-800">{{ pemesanan.berangkat }} → {{ pemesanan.tujuan }}</span>
+        </div>
+        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+          <span class="text-gray-500">Kapal</span>
+          <span class="font-semibold text-gray-800">{{ pemesanan.kapal.nama }}</span>
+        </div>
+        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+          <span class="text-gray-500">Tanggal</span>
+          <span class="font-semibold text-gray-800">{{ pemesanan.tanggal|date:"d F Y" }}</span>
+        </div>
+        <div class="flex justify-between items-center py-3">
+          <span class="text-gray-500">Status</span>
+          <span class="font-bold px-3 py-1 rounded-full text-sm 
+            {% if status_color == 'green' %}bg-green-100 text-green-700
+            {% elif status_color == 'yellow' %}bg-yellow-100 text-yellow-700
+            {% else %}bg-red-100 text-red-700{% endif %}">
+            {{ payment_status }}
+          </span>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
 </div>
 {% endblock %}
