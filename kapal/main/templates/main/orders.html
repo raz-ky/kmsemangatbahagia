@@ -1,0 +1,85 @@
+{% extends "main/base.html" %}
+{% block title %}Riwayat Pesanan{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-2xl font-bold text-blue-700">Riwayat Pesanan</h2>
+    <a href="{% url 'pemesanan' %}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+      + Pesan Tiket
+    </a>
+  </div>
+
+  <div class="bg-white rounded-lg shadow overflow-x-auto">
+    <table class="min-w-full">
+      <thead class="bg-gray-50 text-gray-600 text-sm">
+        <tr>
+          <th class="p-3 text-left">Tanggal</th>
+          <th class="p-3 text-left">Rute</th>
+          <th class="p-3 text-left">Kapal</th>
+          <th class="p-3 text-left">Harga (Sistem)</th>
+          <th class="p-3 text-left">Nominal Midtrans</th>
+          <th class="p-3 text-left">Status</th>
+          <th class="p-3 text-left">Aksi</th>
+        </tr>
+      </thead>
+      <tbody class="text-sm">
+        {% for row in items %}
+        {% with p=row.obj %}
+        <tr class="border-t">
+          <td class="p-3 whitespace-nowrap">
+            {{ p.tanggal|date:"d-m-Y" }}<br>
+            <span class="text-xs text-gray-500">dibuat {{ p.created_at|date:"d-m-Y H:i" }}</span>
+          </td>
+          <td class="p-3">{{ p.berangkat }} → {{ p.tujuan }}</td>
+          <td class="p-3">{{ p.kapal.nama }}</td>
+          <td class="p-3">Rp 
+            {% if p.harga %}{{ p.harga }}{% else %}{# fallback kalau tidak simpan harga #}
+              {{ row.gross|default:"—" }}
+            {% endif %}
+          </td>
+          <td class="p-3">Rp {{ row.gross|default:"—" }}</td>
+          <td class="p-3">
+            {% if row.status in "settlement capture" %}
+              <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-700">Lunas</span>
+            {% elif row.status == "pending" %}
+              <span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-700">Pending</span>
+            {% elif row.status == "belum bayar" %}
+              <span class="px-2 py-1 text-xs rounded bg-gray-100 text-gray-700">Belum bayar</span>
+            {% else %}
+              <span class="px-2 py-1 text-xs rounded bg-red-100 text-red-700">{{ row.status }}</span>
+            {% endif %}
+          </td>
+          <td class="p-3 space-x-2">
+            {% if row.status in "settlement capture" %}
+              <a class="text-blue-700 underline" href="{% url 'cetak_tiket' p.id %}">Cetak Tiket</a>
+            {% elif row.status == "pending" or row.status == "belum bayar" %}
+              <a class="text-blue-700 underline" href="{% url 'payment_pay' p.id %}">Bayar</a>
+            {% else %}
+              <a class="text-blue-700 underline" href="{% url 'payment_pay' p.id %}">Coba Bayar Lagi</a>
+            {% endif %}
+            {% if row.order_id %}
+              <span class="text-xs text-gray-500">#{{ row.order_id }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endwith %}
+        {% empty %}
+        <tr><td colspan="7" class="p-6 text-center text-gray-500">Belum ada pesanan.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <div class="mt-4 flex justify-center gap-2">
+    {% if page_obj.has_previous %}
+      <a class="px-3 py-1 border rounded" href="?page={{ page_obj.previous_page_number }}">«</a>
+    {% endif %}
+    <span class="px-3 py-1 border rounded bg-gray-100">Hal {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a class="px-3 py-1 border rounded" href="?page={{ page_obj.next_page_number }}">»</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

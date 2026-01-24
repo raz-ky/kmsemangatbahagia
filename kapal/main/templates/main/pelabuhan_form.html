@@ -1,0 +1,17 @@
+{% extends "main/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="max-w-xl bg-white p-6 rounded-lg shadow mx-auto">
+  <h1 class="text-2xl font-bold text-blue-800 mb-4">{{ title }}</h1>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-4">{{ form.nama.label_tag }} {{ form.nama }}</div>
+    <div class="mb-4">{{ form.kota.label_tag }} {{ form.kota }}</div>
+    <div class="mb-4">{{ form.kode.label_tag }} {{ form.kode }}</div>
+    <div class="flex gap-2">
+      <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Simpan</button>
+      <a href="{% url 'pelabuhan_list' %}" class="px-4 py-2 rounded-lg border">Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "main/base.html" %}
+{% block title %}Pemesanan Tiket{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-lg shadow">
+  <h2 class="text-2xl font-bold text-blue-700 mb-1">Form Pemesanan</h2>
+  <p class="text-sm text-gray-500 mb-6">Isi data di bawah ini untuk melakukan pemesanan tiket kapal.</p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <!-- Nama -->
+    <div class="mb-5">
+      <label for="{{ form.nama.id_for_label }}" class="block text-gray-700 font-medium mb-1">Nama Penumpang</label>
+      {{ form.nama }}
+      {% if form.nama.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.nama.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Berangkat & Tujuan -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+      <div>
+        <label for="{{ form.berangkat.id_for_label }}" class="block text-gray-700 font-medium mb-1">Berangkat</label>
+        {{ form.berangkat }}
+        {% if form.berangkat.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.berangkat.errors.0 }}</p>
+        {% endif %}
+      </div>
+      <div>
+        <label for "{{ form.tujuan.id_for_label }}" class="block text-gray-700 font-medium mb-1">Tujuan</label>
+        {{ form.tujuan }}
+        {% if form.tujuan.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.tujuan.errors.0 }}</p>
+        {% endif %}
+        <p id="route-hint" class="mt-1 text-xs text-gray-500"></p>
+      </div>
+    </div>
+
+    <!-- Kapal -->
+    <div class="mb-5">
+      <label for="{{ form.kapal.id_for_label }}" class="block text-gray-700 font-medium mb-1">Kapal</label>
+      {{ form.kapal }}
+      {% if form.kapal.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.kapal.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Tanggal -->
+    <div class="mb-6">
+      <label for="{{ form.tanggal.id_for_label }}" class="block text-gray-700 font-medium mb-1">Tanggal Keberangkatan</label>
+      {{ form.tanggal }}
+      {% if form.tanggal.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.tanggal.errors.0 }}</p>
+      {% endif %}
+      <p class="mt-1 text-xs text-gray-500">Pilih tanggal keberangkatan. Tanggal tidak boleh di masa lalu.</p>
+    </div>
+
+    <div class="mb-6">
+  <label class="block text-gray-700 font-medium mb-1">Harga (otomatis)</label>
+  <div id="harga-view" class="px-3 py-2 rounded bg-gray-50 border inline-block">Rp —</div>
+  <p class="text-xs text-gray-500 mt-1">Harga dihitung dari tarif Pelabuhan & Kapal (dibatasi 50–90).</p>
+</div>
+
+    <div class="flex items-center gap-3">
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+        Pesan Tiket
+      </button>
+      <a href="{% url 'jadwal' %}" class="text-blue-700 hover:underline">Lihat Jadwal</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+{{ pricelist|json_script:"pricelist-matrix" }}
+
+<script>
+  // Blok untuk set minimal tanggal (TETAP SAMA)
+  (function () {
+    const tanggal = document.getElementById("id_tanggal");
+    if (tanggal) {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      tanggal.setAttribute("min", `${yyyy}-${mm}-${dd}`);
+    }
+  })();
+
+  // Blok untuk cek rute berangkat==tujuan (TETAP SAMA)
+  (function () {
+    const selBerangkat = document.getElementById("id_berangkat");
+    const selTujuan = document.getElementById("id_tujuan");
+    const hint = document.getElementById("route-hint");
+
+    function checkRoute() {
+      if (!selBerangkat || !selTujuan) return;
+      if (selBerangkat.value && selTujuan.value && selBerangkat.value === selTujuan.value) {
+        hint.textContent = "Pelabuhan berangkat dan tujuan tidak boleh sama.";
+        hint.classList.remove("text-gray-500");
+        hint.classList.add("text-red-600");
+      } else {
+        hint.textContent = "";
+        hint.classList.remove("text-red-600");
+        hint.classList.add("text-gray-500");
+      }
+    }
+    if (selBerangkat && selTujuan) {
+      selBerangkat.addEventListener("change", checkRoute);
+      selTujuan.addEventListener("change", checkRoute);
+    }
+  })();
+
+  // --- BLOK KALKULASI HARGA (YANG SUDAH DIPERBAIKI) ---
+  (function(){
+    // 1. Ambil data pricelist dari server
+    const pricelist = JSON.parse(document.getElementById("pricelist-matrix").textContent || "{}");
+    
+    // 2. Ambil elemen dropdown
+    const selBerangkat = document.getElementById("id_berangkat");
+    const selTujuan = document.getElementById("id_tujuan");
+    const outputHarga = document.getElementById("harga-view");
+
+    function hitungHarga() {
+      const asal = selBerangkat?.value;
+      const tujuan = selTujuan?.value;
+
+       // Jika salah satu kosong, reset harga
+      if (!asal || !tujuan) {
+        outputHarga.textContent = "Rp —";
+        return;
+      }
+       
+       // Jika rute sama
+      if (asal === tujuan) {
+        outputHarga.textContent = "Rp 0";
+        return;
+      }
+
+      try {
+        // 3. Cari harga di object pricelist
+        const harga = pricelist[asal][tujuan];
+        
+        if (harga !== undefined) {
+          // Format ke Rupiah (misal: 70000 -> "Rp 70.000")
+          outputHarga.textContent = "Rp " + new Intl.NumberFormat('id-ID').format(harga);
+        } else {
+          // Rute tidak ada di pricelist
+          outputHarga.textContent = "Rp 50.000"; // Harga fallback (sesuai views.py)
+        }
+      } catch (e) {
+        // Fallback jika 'asal' tidak ditemukan (misal: pricelist[asal] error)
+        outputHarga.textContent = "Rp 50.000"; // Harga fallback
+      }
+    } // <-- TYPO SUDAH DIHAPUS DARI SINI
+    
+    // 4. Panggil fungsi saat dropdown berubah
+    [selBerangkat, selTujuan].forEach(el => el && el.addEventListener("change", hitungHarga));
+    window.addEventListener("load", hitungHarga);
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "main/base.html" %}
+{% block title %}Pembayaran{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow space-y-3">
+  <h2 class="text-2xl font-bold text-blue-700">Pembayaran Tiket</h2>
+
+  <div class="text-sm text-gray-700">
+    <p>Order: <strong>{{ payment.order_id }}</strong></p>
+    <ul class="mt-2 list-disc list-inside">
+      <li>Nama: {{ pemesanan.nama }}</li>
+      <li>Rute: {{ pemesanan.berangkat }} → {{ pemesanan.tujuan }}</li>
+      <li>Kapal: {{ pemesanan.kapal.nama }}</li>
+      <li>Tanggal: {{ pemesanan.tanggal|date:"d-m-Y" }}</li>
+      <li>Harga: Rp {{ harga|default:payment.gross_amount }}</li>
+    </ul>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <button id="pay-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+      Bayar Sekarang
+    </button>
+    {% if payment.snap_redirect_url %}
+      <a href="{{ payment.snap_redirect_url }}" class="text-blue-700 underline">Buka halaman pembayaran</a>
+    {% endif %}
+  </div>
+
+  <p class="text-xs text-gray-500 mt-2">
+    * Jika pop-up tidak muncul, klik tombol “Bayar Sekarang” atau link di atas.
+  </p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ snap_js }}" data-client-key="{{ client_key }}"></script>
+
+  <script>
+    (function(){
+      const token = "{{ payment.snap_token }}";
+      const btn = document.getElementById("pay-btn");
+
+      function openSnap(){
+        window.snap.pay(token, {
+          onSuccess: function (result) {
+            window.location.href = "{% url 'payment_finish' pemesanan.id %}";
+          },
+          onPending: function (result) {
+            window.location.href = "{% url 'payment_finish' pemesanan.id %}";
+          },
+          onError: function (result) {
+            window.location.href = "{% url 'payment_finish' pemesanan.id %}";
+          },
+          onClose: function () {
+            // User menutup popup tanpa menyelesaikan pembayaran
+          }
+        });
+      }
+
+      btn && btn.addEventListener("click", openSnap);
+      // buka otomatis setelah halaman siap
+      window.addEventListener("load", () => setTimeout(openSnap, 300));
+    })();
+  </script>
+{% endblock %}

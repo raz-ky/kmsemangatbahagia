@@ -1,0 +1,26 @@
+{% extends "main/base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow">
+  <h2 class="text-2xl font-bold mb-4 text-blue-700">Register</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="mb-4">
+      {{ form.username.label_tag }} {{ form.username }}
+    </div>
+    <div class="mb-4">
+      {{ form.email.label_tag }} {{ form.email }}
+    </div>
+    <div class="mb-4">
+      {{ form.password.label_tag }} {{ form.password }}
+    </div>
+    <div class="mb-4">
+      {{ form.confirm_password.label_tag }} {{ form.confirm_password }}
+    </div>
+    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">Daftar</button>
+  </form>
+  <p class="mt-4">Sudah punya akun? <a href="{% url 'login' %}" class="text-blue-600">Login</a></p>
+</div>
+{% endblock %}

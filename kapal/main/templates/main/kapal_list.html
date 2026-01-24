@@ -1,0 +1,59 @@
+{% extends "main/base.html" %}
+{% block title %}Master Kapal{% endblock %}
+{% block content %}
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-blue-800">Master Kapal</h1>
+    <a href="{% url 'admin_dashboard' %}" class="text-blue-700 hover:underline">← Kembali ke Dashboard</a>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="bg-white p-4 rounded-lg shadow lg:col-span-2">
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="text-left p-2">#</th>
+              <th class="text-left p-2">Nama</th>
+              <th class="text-left p-2">Operator</th>
+              <th class="text-left p-2">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for k in items %}
+              <tr class="border-t">
+                <td class="p-2">{{ forloop.counter }}</td>
+                <td class="p-2">{{ k.nama }}</td>
+                <td class="p-2">{{ k.operator }}</td>
+                <td class="p-2 flex gap-2">
+                  <a href="{% url 'kapal_edit' k.id %}" class="px-2 py-1 rounded bg-amber-500 text-white hover:bg-amber-600">Edit</a>
+                  <form method="post" action="{% url 'kapal_delete' k.id %}" onsubmit="return confirm('Hapus kapal ini?');">
+                    {% csrf_token %}
+                    <button class="px-2 py-1 rounded bg-red-600 text-white hover:bg-red-700">Hapus</button>
+                  </form>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="p-3 text-gray-500">Belum ada data kapal.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white p-4 rounded-lg shadow">
+      <h2 class="font-semibold mb-3">Tambah Kapal</h2>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          {{ form.nama.label_tag }} {{ form.nama }}
+        </div>
+        <div class="mb-3">
+          {{ form.operator.label_tag }} {{ form.operator }}
+        </div>
+        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Simpan</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

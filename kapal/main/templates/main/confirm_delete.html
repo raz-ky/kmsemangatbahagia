@@ -1,0 +1,13 @@
+{% extends "main/base.html" %}
+{% block title %}Konfirmasi Hapus{% endblock %}
+{% block content %}
+<div class="max-w-lg bg-white p-6 rounded-lg shadow mx-auto">
+  <h1 class="text-xl font-bold mb-4">{{ title }}</h1>
+  <p class="mb-6">Tindakan ini tidak bisa dibatalkan. Yakin ingin melanjutkan?</p>
+  <form method="post" class="flex gap-2">
+    {% csrf_token %}
+    <button class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Hapus</button>
+    <a href="{{ request.META.HTTP_REFERER|default:'/' }}" class="px-4 py-2 rounded-lg border">Batal</a>
+  </form>
+</div>
+{% endblock %}
