@@ -160,6 +160,36 @@ STATICFILES_DIRS = [
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
+# Media files (user uploads) - Supabase Storage
+# Supabase Storage menggunakan S3-compatible API
+SUPABASE_URL = os.environ.get('SUPABASE_URL', '')
+SUPABASE_STORAGE_BUCKET = os.environ.get('SUPABASE_STORAGE_BUCKET', 'media')
+
+if SUPABASE_URL:
+    # Production: gunakan Supabase Storage
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
+            "OPTIONS": {
+                "access_key": os.environ.get('SUPABASE_SERVICE_KEY', ''),
+                "secret_key": os.environ.get('SUPABASE_SERVICE_KEY', ''),
+                "bucket_name": SUPABASE_STORAGE_BUCKET,
+                "endpoint_url": f"{SUPABASE_URL}/storage/v1/s3",
+                "region_name": "ap-southeast-1",
+                "default_acl": "public-read",
+                "querystring_auth": False,
+            },
+        },
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+    }
+    MEDIA_URL = f"{SUPABASE_URL}/storage/v1/object/public/{SUPABASE_STORAGE_BUCKET}/"
+else:
+    # Development: gunakan local storage
+    MEDIA_URL = '/media/'
+    MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
