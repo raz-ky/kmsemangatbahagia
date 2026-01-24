@@ -1,14 +1,14 @@
 {
     "builds": [
         {
-            "src": "kapal/wsgi.py",
+            "src": "api/index.py",
             "use": "@vercel/python"
         }
     ],
     "routes": [
         {
             "src": "/(.*)",
-            "dest": "kapal/wsgi.py"
+            "dest": "api/index.py"
         }
     ]
 }
