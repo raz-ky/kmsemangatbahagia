@@ -5,6 +5,7 @@ Django>=5.2
 psycopg2-binary==2.9.9
 
 # ReportLab untuk PDF & QR Code
+reportlab==4.1.0
 Pillow==10.4.0
 
 # Untuk API/Request eksternal
