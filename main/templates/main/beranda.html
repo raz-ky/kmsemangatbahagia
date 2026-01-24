@@ -7,66 +7,96 @@
 <style>
     /* Import Font Inter dan kustomisasi animasi */
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-    body { 
-        font-family: 'Inter', sans-serif; 
+
+    body {
+        font-family: 'Inter', sans-serif;
         scroll-behavior: smooth;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
-    
+
     /* Animasi Pulse untuk Hero Section */
     @keyframes pulse-custom {
-      0% { opacity: 0.2; transform: scale(1); }
-      50% { opacity: 0.6; transform: scale(1.05); }
-      100% { opacity: 0.2; transform: scale(1); }
+        0% {
+            opacity: 0.2;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: 0.6;
+            transform: scale(1.05);
+        }
+
+        100% {
+            opacity: 0.2;
+            transform: scale(1);
+        }
     }
+
     .animate-pulse-custom {
-      animation: pulse-custom 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        animation: pulse-custom 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
-    .animation-delay-4000 { animation-delay: 4000ms; }
+
+    .animation-delay-4000 {
+        animation-delay: 4000ms;
+    }
 
     /* Transisi halus saat scroll */
     .transition-transform-opacity {
-         transition: all 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-         will-change: transform, opacity;
+        transition: all 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform, opacity;
     }
 
     /* Animasi Looping untuk Nilai Inti */
     @keyframes focus-ring-pulse {
-      0%, 20%, 80%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); 
-      }
-      30%, 70% {
-        transform: scale(1.03);
-        box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.5), 0 5px 15px rgba(20, 184, 166, 0.3);
-      }
+
+        0%,
+        20%,
+        80%,
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(20, 184, 166, 0);
+        }
+
+        30%,
+        70% {
+            transform: scale(1.03);
+            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.5), 0 5px 15px rgba(20, 184, 166, 0.3);
+        }
     }
+
     .animate-core-value-focus {
-         animation: focus-ring-pulse 6s ease-in-out infinite; 
-         transition: all 300ms; 
-         border: 1px solid #e5e7eb;
-         will-change: transform, box-shadow;
+        animation: focus-ring-pulse 6s ease-in-out infinite;
+        transition: all 300ms;
+        border: 1px solid #e5e7eb;
+        will-change: transform, box-shadow;
     }
 
     /* Kelas Inisial untuk animasi scroll */
     .scroll-reveal {
-         opacity: 0;
-         transform: translateY(2rem);
-         transition: opacity 700ms ease-out, transform 700ms ease-out;
+        opacity: 0;
+        transform: translateY(2rem);
+        transition: opacity 700ms ease-out, transform 700ms ease-out;
     }
+
     .scroll-reveal.is-visible {
-         opacity: 1;
-         transform: translateY(0);
+        opacity: 1;
+        transform: translateY(0);
     }
 
     /* Animasi Setir Kapal Berputar */
     @keyframes spin-slow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
     }
+
     .animate-spin-slow {
-      animation: spin-slow 15s linear infinite;
+        animation: spin-slow 15s linear infinite;
     }
 </style>
 {% endblock %}
@@ -80,14 +110,19 @@
     <section id="home" class="relative pb-32 overflow-hidden bg-white">
         <!-- Efek blur di latar belakang -->
         <div class="absolute inset-0 bg-gradient-to-br from-sky-50 via-teal-50 to-white opacity-80"></div>
-        <div class="absolute top-[-5rem] right-[-5rem] w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse-custom"></div>
-        <div class="absolute bottom-[-5rem] left-[-5rem] w-96 h-96 bg-red-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse-custom animation-delay-4000"></div>
+        <div
+            class="absolute top-[-5rem] right-[-5rem] w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse-custom">
+        </div>
+        <div
+            class="absolute bottom-[-5rem] left-[-5rem] w-96 h-96 bg-red-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse-custom animation-delay-4000">
+        </div>
 
         <!-- Konten Teks Hero -->
         <div class="relative px-4 sm:px-6 lg:px-8 text-center">
             <div data-animate-delay="0" class="transition-transform-opacity">
                 <div class="mb-4">
-                    <span class="inline-block bg-sky-100 text-sky-700 font-semibold px-4 py-1 rounded-full text-sm uppercase tracking-wider">
+                    <span
+                        class="inline-block bg-sky-100 text-sky-700 font-semibold px-4 py-1 rounded-full text-sm uppercase tracking-wider">
                         Melayani Rute Antar Pulau di Kalimantan Barat
                     </span>
                 </div>
@@ -99,21 +134,25 @@
             </div>
             <div data-animate-delay="300" class="transition-transform-opacity">
                 <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-10">
-                    Komitmen kami adalah memberikan pengalaman perjalanan laut terbaik, dengan selalu mengutamakan keselamatan, kenyamanan, dan ketepatan waktu bagi setiap penumpang.
+                    Komitmen kami adalah memberikan pengalaman perjalanan laut terbaik, dengan selalu mengutamakan
+                    keselamatan, kenyamanan, dan ketepatan waktu bagi setiap penumpang.
                 </p>
             </div>
             <!-- Tombol Aksi Hero -->
-            <div data-animate-delay="450" class="transition-transform-opacity flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-                <a href="#jadwal" class="px-8 py-3 text-lg font-bold text-white bg-sky-600 rounded-xl shadow-xl shadow-sky-300 hover:bg-sky-700 transition duration-300 transform hover:scale-105">
+            <div data-animate-delay="450"
+                class="transition-transform-opacity flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#jadwal"
+                    class="px-8 py-3 text-lg font-bold text-white bg-sky-600 rounded-xl shadow-xl shadow-sky-300 hover:bg-sky-700 transition duration-300 transform hover:scale-105">
                     Lihat Jadwal
                 </a>
-                <a href="#about" class="px-8 py-3 text-lg font-semibold text-red-600 bg-white border-2 border-red-600 rounded-xl hover:bg-red-50 transition duration-300 transform hover:scale-105">
+                <a href="#about"
+                    class="px-8 py-3 text-lg font-semibold text-red-600 bg-white border-2 border-red-600 rounded-xl hover:bg-red-50 transition duration-300 transform hover:scale-105">
                     Tentang Kami
                 </a>
             </div>
         </div>
     </section>
-    
+
     <!-- 
     =================================
     TIKTOK SECTION
@@ -123,12 +162,17 @@
         <div class="px-4 sm:px-6 lg:px-8">
             <div class="flex justify-center items-center">
                 <!-- Card TikTok -->
-                <div data-animate-delay="0" class="scroll-reveal w-full max-w-4xl p-4 md:p-8 bg-white/95 backdrop-blur-sm rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.7)] border-4 border-blue-500 pointer-events-auto transform hover:scale-[1.01] transition duration-500">
+                <div data-animate-delay="0"
+                    class="scroll-reveal w-full max-w-4xl p-4 md:p-8 bg-white/95 backdrop-blur-sm rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.7)] border-4 border-blue-500 pointer-events-auto transform hover:scale-[1.01] transition duration-500">
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                         <!-- Gambar TikTok -->
                         <div data-animate-delay="200" class="scroll-reveal lg:col-span-1 flex justify-center">
-                            <div class="w-full max-w-xs aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-blue-400">
-                                <img src="{% static 'img/tiktok.jpg' %}" alt="Postingan TikTok KM Semangat Bahagia" class="w-full h-full object-cover transform transition duration-500 hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x600/dddddd/333333?text=Gambar+Placeholder';"/>
+                            <div
+                                class="w-full max-w-xs aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-blue-400">
+                                <img src="{% static 'img/Tiktok.jpg' %}" alt="Postingan TikTok KM Semangat Bahagia"
+                                    class="w-full h-full object-cover transform transition duration-500 hover:scale-105"
+                                    loading="lazy"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x600/dddddd/333333?text=Gambar+Placeholder';" />
                             </div>
                         </div>
                         <!-- Teks TikTok -->
@@ -137,16 +181,25 @@
                                 <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
                                     Lihat <span>Aksi Kami</span> di Laut
                                 </h2>
-                                <p class="text-lg font-semibold text-blue-600 uppercase tracking-wide">@KMSemangatBahagia di TikTok</p>
+                                <p class="text-lg font-semibold text-blue-600 uppercase tracking-wide">
+                                    @KMSemangatBahagia di TikTok</p>
                             </div>
                             <div data-animate-delay="600" class="scroll-reveal">
                                 <p class="text-gray-700 max-w-xl lg:max-w-none mx-auto lg:mx-0">
-                                    Tonton video pendek keseruan perjalanan, tur kabin, dan momen di balik layar kru kami. Dapatkan info promo terbaru langsung dari video kami.
+                                    Tonton video pendek keseruan perjalanan, tur kabin, dan momen di balik layar kru
+                                    kami. Dapatkan info promo terbaru langsung dari video kami.
                                 </p>
                             </div>
                             <div data-animate-delay="800" class="scroll-reveal pt-4">
-                                <a href="https://www.tiktok.com/@km.semangat_bahagia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-3 text-lg font-bold text-white bg-red-600 rounded-full shadow-xl shadow-red-300 hover:bg-red-700 transition duration-300 transform hover:scale-105">
-                                    <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg>
+                                <a href="https://www.tiktok.com/@km.semangat_bahagia" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-3 text-lg font-bold text-white bg-red-600 rounded-full shadow-xl shadow-red-300 hover:bg-red-700 transition duration-300 transform hover:scale-105">
+                                    <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z">
+                                        </path>
+                                    </svg>
                                     Follow di TikTok!
                                 </a>
                             </div>
@@ -167,38 +220,58 @@
             <!-- Judul Section -->
             <div data-animate-delay="0" class="transition-transform-opacity text-center">
                 <p class="text-lg font-semibold text-sky-600 uppercase mb-2">Tentang Kami</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 border-b-4 border-red-600 pb-1 w-fit mx-auto">Menghubungkan Antar Pulau, Melayani Sepenuh Hati</h2>
+                <h2
+                    class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 border-b-4 border-red-600 pb-1 w-fit mx-auto">
+                    Menghubungkan Antar Pulau, Melayani Sepenuh Hati</h2>
             </div>
             <!-- Konten Grid (Teks vs Nilai Inti) -->
-            <div class="mt-12 grid md:grid-cols-2 gap-12 max-w-7xl mx-auto"> 
+            <div class="mt-12 grid md:grid-cols-2 gap-12 max-w-7xl mx-auto">
                 <!-- Kolom Teks Deskripsi -->
                 <div data-animate-delay="200" data-animation-type="slide-left" class="transition-transform-opacity">
                     <div>
                         <h3 class="text-2xl font-bold text-gray-800 mb-4">KM Semangat Bahagia: Mitra Pelayaran Anda</h3>
                         <p class="text-gray-600 mb-6 leading-relaxed">
-                          KM Semangat Bahagia merupakan kapal penumpang yang berkomitmen untuk memberikan layanan transportasi laut yang aman, andal, dan berkualitas bagi masyarakat Kalimantan Barat. Sebagai bagian dari upaya memperkuat konektivitas antar pulau, kami hadir untuk mempermudah mobilitas masyarakat, mendukung aktivitas ekonomi daerah, serta menjadi sarana penting dalam mempererat hubungan sosial dan perdagangan di kawasan pesisir.
+                            KM Semangat Bahagia merupakan kapal penumpang yang berkomitmen untuk memberikan layanan
+                            transportasi laut yang aman, andal, dan berkualitas bagi masyarakat Kalimantan Barat.
+                            Sebagai bagian dari upaya memperkuat konektivitas antar pulau, kami hadir untuk mempermudah
+                            mobilitas masyarakat, mendukung aktivitas ekonomi daerah, serta menjadi sarana penting dalam
+                            mempererat hubungan sosial dan perdagangan di kawasan pesisir.
                         </p>
                         <p class="text-gray-600 mb-6 leading-relaxed">
-                            Didukung oleh kru profesional yang berpengalaman di bidang pelayaran serta fasilitas kapal yang senantiasa dirawat dengan standar keselamatan tinggi, KM Semangat Bahagia berupaya menghadirkan pengalaman berlayar yang nyaman, efisien, dan berkesan bagi setiap penumpang. Kami memahami bahwa setiap perjalanan memiliki makna tersendiri, sehingga keselamatan, ketepatan waktu, dan kepuasan Anda menjadi prioritas utama dalam setiap pelayaran kami.
+                            Didukung oleh kru profesional yang berpengalaman di bidang pelayaran serta fasilitas kapal
+                            yang senantiasa dirawat dengan standar keselamatan tinggi, KM Semangat Bahagia berupaya
+                            menghadirkan pengalaman berlayar yang nyaman, efisien, dan berkesan bagi setiap penumpang.
+                            Kami memahami bahwa setiap perjalanan memiliki makna tersendiri, sehingga keselamatan,
+                            ketepatan waktu, dan kepuasan Anda menjadi prioritas utama dalam setiap pelayaran kami.
                         </p>
                     </div>
                 </div>
                 <!-- Kolom Nilai Inti -->
                 <div data-animate-delay="400" data-animation-type="slide-right" class="transition-transform-opacity">
-                    <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg border-t-8 border-red-500 transition duration-500">
+                    <div
+                        class="bg-white p-6 sm:p-8 rounded-xl shadow-lg border-t-8 border-red-500 transition duration-500">
                         <h4 class="text-2xl font-bold text-red-600 mb-5">Nilai Inti Pelayaran Kami</h4>
                         <div class="space-y-4">
-                            <div class="p-3 rounded-xl hover:bg-gray-50 transition duration-300 animate-core-value-focus" style="animation-delay: 0s;">
-                                <h5 class="font-semibold text-gray-900 flex items-center"><span class="text-red-500 mr-2 text-xl">🛡️</span> Keselamatan Utama</h5>
-                                <p class="text-sm text-gray-500 pl-6">Mematuhi standar keselamatan pelayaran tertinggi dengan inspeksi rutin dan peralatan modern.</p>
+                            <div class="p-3 rounded-xl hover:bg-gray-50 transition duration-300 animate-core-value-focus"
+                                style="animation-delay: 0s;">
+                                <h5 class="font-semibold text-gray-900 flex items-center"><span
+                                        class="text-red-500 mr-2 text-xl">🛡️</span> Keselamatan Utama</h5>
+                                <p class="text-sm text-gray-500 pl-6">Mematuhi standar keselamatan pelayaran tertinggi
+                                    dengan inspeksi rutin dan peralatan modern.</p>
                             </div>
-                            <div class="p-3 rounded-xl hover:bg-gray-50 transition duration-300 animate-core-value-focus" style="animation-delay: 2s;">
-                                <h5 class="font-semibold text-gray-900 flex items-center"><span class="text-red-500 mr-2 text-xl">🛋️</span> Kenyamanan Penumpang</h5>
-                                <p class="text-sm text-gray-500 pl-6">Menyediakan fasilitas yang bersih, tempat duduk yang layak, dan pelayanan kru yang ramah.</p>
+                            <div class="p-3 rounded-xl hover:bg-gray-50 transition duration-300 animate-core-value-focus"
+                                style="animation-delay: 2s;">
+                                <h5 class="font-semibold text-gray-900 flex items-center"><span
+                                        class="text-red-500 mr-2 text-xl">🛋️</span> Kenyamanan Penumpang</h5>
+                                <p class="text-sm text-gray-500 pl-6">Menyediakan fasilitas yang bersih, tempat duduk
+                                    yang layak, dan pelayanan kru yang ramah.</p>
                             </div>
-                            <div class="p-3 rounded-xl hover:bg-gray-50 transition duration-300 animate-core-value-focus" style="animation-delay: 4s;">
-                                <h5 class="font-semibold text-gray-900 flex items-center"><span class="text-red-500 mr-2 text-xl">⏱️</span> Ketepatan Waktu</h5>
-                                <p class="text-sm text-gray-500 pl-6">Berkomitmen pada jadwal keberangkatan dan kedatangan untuk efisiensi perjalanan Anda.</p>
+                            <div class="p-3 rounded-xl hover:bg-gray-50 transition duration-300 animate-core-value-focus"
+                                style="animation-delay: 4s;">
+                                <h5 class="font-semibold text-gray-900 flex items-center"><span
+                                        class="text-red-500 mr-2 text-xl">⏱️</span> Ketepatan Waktu</h5>
+                                <p class="text-sm text-gray-500 pl-6">Berkomitmen pada jadwal keberangkatan dan
+                                    kedatangan untuk efisiensi perjalanan Anda.</p>
                             </div>
                         </div>
                     </div>
@@ -217,7 +290,9 @@
             <!-- Judul Section -->
             <div data-animate-delay="0" class="transition-transform-opacity text-center">
                 <div class="flex justify-center mb-4">
-                    <svg class="w-16 h-16 text-sky-500 animate-spin-slow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="w-16 h-16 text-sky-500 animate-spin-slow" xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round">
                         <circle cx="12" cy="12" r="8"></circle>
                         <circle cx="12" cy="12" r="2"></circle>
                         <line x1="12" y1="4" x2="12" y2="10"></line>
@@ -231,46 +306,62 @@
                     </svg>
                 </div>
                 <p class="text-lg font-semibold text-sky-600 uppercase mb-2">Jadwal Perjalanan</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 border-b-4 border-red-600 pb-1 w-fit mx-auto">Jadwal Keberangkatan KM Semangat Bahagia</h2>
-                <p class="mt-4 text-gray-600 max-w-4xl mx-auto">Rencanakan perjalanan Anda dengan jadwal terbaru kami. Hubungi kami untuk pemesanan tiket.</p>
+                <h2
+                    class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 border-b-4 border-red-600 pb-1 w-fit mx-auto">
+                    Jadwal Keberangkatan KM Semangat Bahagia</h2>
+                <p class="mt-4 text-gray-600 max-w-4xl mx-auto">Rencanakan perjalanan Anda dengan jadwal terbaru kami.
+                    Hubungi kami untuk pemesanan tiket.</p>
             </div>
-            
+
             <!-- Kartu Gabungan (Tabel + Note) -->
-            <div data-animate-delay="200" class="transition-transform-opacity mt-12 bg-white rounded-xl shadow-lg max-w-7xl mx-auto overflow-hidden">
-                
+            <div data-animate-delay="200"
+                class="transition-transform-opacity mt-12 bg-white rounded-xl shadow-lg max-w-7xl mx-auto overflow-hidden">
+
                 <!-- Bagian Tabel (Bisa scroll) -->
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-100">
                             <tr>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Tanggal</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Rute</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Waktu Keberangkatan</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Estimasi Tiba</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                                    Tanggal</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                                    Rute</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                                    Waktu Keberangkatan</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                                    Estimasi Tiba</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
                             <tr>
                                 <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">25 Oktober 2025</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Durian Sebatang - Rasau Jaya</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Durian Sebatang - Rasau
+                                    Jaya</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">05:00 WIB</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">17:00 WIB</td>
                             </tr>
                             <tr>
                                 <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">26 Oktober 2025</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rasau Jaya - Durian Sebatang</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rasau Jaya - Durian
+                                    Sebatang</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10:00 WIB</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">22:00 WIB</td>
                             </tr>
                             <tr>
                                 <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">27 Oktober 2025</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Durian Sebatang - Rasau Jaya</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Durian Sebatang - Rasau
+                                    Jaya</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">05:00 WIB</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">17:00 WIB</td>
                             </tr>
-                             <tr>
+                            <tr>
                                 <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">28 Oktober 2025</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rasau Jaya - Durian Sebatang</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rasau Jaya - Durian
+                                    Sebatang</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10:00 WIB</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">22:00 WIB</td>
                             </tr>
@@ -283,18 +374,26 @@
                     <div class="flex">
                         <div class="flex-shrink-0">
                             <!-- Ikon Informasi -->
-                            <svg class="h-6 w-6 text-sky-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                            <svg class="h-6 w-6 text-sky-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
                             </svg>
                         </div>
                         <div class="ml-4">
                             <h3 class="text-lg font-bold text-sky-800">Catatan Pola Jadwal</h3>
                             <div class="mt-2 text-md text-sky-700 space-y-2">
                                 <p>
-                                    <strong class="font-semibold text-gray-900">Keberangkatan dari RASAU JAYA:</strong> Dilakukan setiap <strong class="bg-sky-200 text-sky-900 px-2 py-0.5 rounded-md font-bold">Tanggal Genap</strong>.
+                                    <strong class="font-semibold text-gray-900">Keberangkatan dari RASAU JAYA:</strong>
+                                    Dilakukan setiap <strong
+                                        class="bg-sky-200 text-sky-900 px-2 py-0.5 rounded-md font-bold">Tanggal
+                                        Genap</strong>.
                                 </p>
                                 <p>
-                                    <strong class="font-semibold text-gray-900">Keberangkatan dari DURIAN SEBATANG:</strong> Dilakukan setiap <strong class="bg-red-200 text-red-900 px-2 py-0.5 rounded-md font-bold">Tanggal Ganjil</strong>.
+                                    <strong class="font-semibold text-gray-900">Keberangkatan dari DURIAN
+                                        SEBATANG:</strong> Dilakukan setiap <strong
+                                        class="bg-red-200 text-red-900 px-2 py-0.5 rounded-md font-bold">Tanggal
+                                        Ganjil</strong>.
                                 </p>
                             </div>
                         </div>
@@ -312,36 +411,47 @@
     DOKUMENTASI SECTION
     =================================
     -->
-   <section id="dokumentasi" class="py-20 bg-gray-50">
+    <section id="dokumentasi" class="py-20 bg-gray-50">
         <div class="px-4 sm:px-6 lg:px-8">
             <!-- Judul Section -->
             <div data-animate-delay="0" class="transition-transform-opacity text-center">
                 <p class="text-lg font-semibold text-sky-600 uppercase mb-2">Galeri Foto</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 border-b-4 border-red-600 pb-1 w-fit mx-auto">Dokumentasi Pelayaran</h2>
-                <p class="mt-4 text-gray-600 max-w-4xl mx-auto">Lihat lebih dekat fasilitas dan momen-momen indah selama perjalanan bersama kami.</p>
+                <h2
+                    class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 border-b-4 border-red-600 pb-1 w-fit mx-auto">
+                    Dokumentasi Pelayaran</h2>
+                <p class="mt-4 text-gray-600 max-w-4xl mx-auto">Lihat lebih dekat fasilitas dan momen-momen indah selama
+                    perjalanan bersama kami.</p>
             </div>
-            
+
             <!-- Konten Galeri -->
             <div class="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-7xl mx-auto">
-                
+
                 <!-- Foto 1 -->
                 <div data-animate-delay="200" class="transition-transform-opacity">
-                    <img src="{% static 'img/foto1.jpg' %}" alt="Dokumentasi Pelayaran 1" class="w-full h-full object-cover rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <img src="{% static 'img/foto1.jpg' %}" alt="Dokumentasi Pelayaran 1"
+                        class="w-full h-full object-cover rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
+                        loading="lazy">
                 </div>
-                
+
                 <!-- Foto 2 -->
                 <div data-animate-delay="300" class="transition-transform-opacity">
-                    <img src="{% static 'img/foto2.jpg' %}" alt="Dokumentasi Pelayaran 2" class="w-full h-full object-cover rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <img src="{% static 'img/foto2.jpg' %}" alt="Dokumentasi Pelayaran 2"
+                        class="w-full h-full object-cover rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
+                        loading="lazy">
                 </div>
-                
+
                 <!-- Foto 3 -->
-                 <div data-animate-delay="400" class="transition-transform-opacity">
-                    <img src="{% static 'img/foto3.jpg' %}" alt="Dokumentasi Pelayaran 3" class="w-full h-full object-cover rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <div data-animate-delay="400" class="transition-transform-opacity">
+                    <img src="{% static 'img/foto3.jpg' %}" alt="Dokumentasi Pelayaran 3"
+                        class="w-full h-full object-cover rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
+                        loading="lazy">
                 </div>
-                
+
                 <!-- Foto 4 -->
                 <div data-animate-delay="500" class="transition-transform-opacity">
-                    <img src="{% static 'img/foto4.jpg' %}" alt="Dokumentasi Pelayaran 4" class="w-full h-full object-cover rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <img src="{% static 'img/foto4.jpg' %}" alt="Dokumentasi Pelayaran 4"
+                        class="w-full h-full object-cover rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
+                        loading="lazy">
                 </div>
 
             </div>
@@ -354,24 +464,30 @@
     =================================
     -->
     <section id="cta-pemesanan" class="py-20 bg-white text-gray-900 relative overflow-hidden">
-        
+
         <!-- Visual Latar Belakang Baru: Ikon Tiket Besar dan Faded -->
         <div class="absolute -top-1/4 -right-16 w-96 h-96 text-gray-100 transform rotate-12 opacity-70 z-0">
-             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="0.5" stroke="currentColor">
-               <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 001.5-1.5V3.75A1.5 1.5 0 0010.5 3H9a1.5 1.5 0 00-1.5 1.5v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 011.5 1.5V3.75A1.5 1.5 0 013 3H1.5a1.5 1.5 0 01-1.5 1.5v.75m1.5 3v.75m1.5 3v.75m1.5 3V18M9 21l-1.5-1.5m6 1.5L15 19.5m-6-1.5h6" />
-             </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="0.5"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 001.5-1.5V3.75A1.5 1.5 0 0010.5 3H9a1.5 1.5 0 00-1.5 1.5v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 011.5 1.5V3.75A1.5 1.5 0 013 3H1.5a1.5 1.5 0 01-1.5 1.5v.75m1.5 3v.75m1.5 3v.75m1.5 3V18M9 21l-1.5-1.5m6 1.5L15 19.5m-6-1.5h6" />
+            </svg>
         </div>
-         <div class="absolute -bottom-1/4 -left-16 w-80 h-80 text-gray-100 transform -rotate-12 opacity-70 z-0">
-             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="0.5" stroke="currentColor">
-               <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 001.5-1.5V3.75A1.5 1.5 0 0010.5 3H9a1.5 1.5 0 00-1.5 1.5v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 011.5 1.5V3.75A1.5 1.5 0 013 3H1.5a1.5 1.5 0 01-1.5 1.5v.75m1.5 3v.75m1.5 3v.75m1.5 3V18M9 21l-1.5-1.5m6 1.5L15 19.5m-6-1.5h6" />
-             </svg>
+        <div class="absolute -bottom-1/4 -left-16 w-80 h-80 text-gray-100 transform -rotate-12 opacity-70 z-0">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="0.5"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 001.5-1.5V3.75A1.5 1.5 0 0010.5 3H9a1.5 1.5 0 00-1.5 1.5v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 011.5 1.5V3.75A1.5 1.5 0 013 3H1.5a1.5 1.5 0 01-1.5 1.5v.75m1.5 3v.75m1.5 3v.75m1.5 3V18M9 21l-1.5-1.5m6 1.5L15 19.5m-6-1.5h6" />
+            </svg>
         </div>
 
         <div class="relative z-10 px-4 sm:px-6 lg:px-8 text-center">
             <!-- Ikon tiket (diubah ke text-sky-600) -->
             <div data-animate-delay="0" class="transition-transform-opacity flex justify-center mb-4">
-                <svg class="w-16 h-16 text-sky-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 001.5-1.5V3.75A1.5 1.5 0 0010.5 3H9a1.5 1.5 0 00-1.5 1.5v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 011.5 1.5V3.75A1.5 1.5 0 013 3H1.5a1.5 1.5 0 01-1.5 1.5v.75m1.5 3v.75m1.5 3v.75m1.5 3V18M9 21l-1.5-1.5m6 1.5L15 19.5m-6-1.5h6" />
+                <svg class="w-16 h-16 text-sky-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 001.5-1.5V3.75A1.5 1.5 0 0010.5 3H9a1.5 1.5 0 00-1.5 1.5v.75m0 3v.75m0 3v.75m0 3V18m-9-12h1.5a1.5 1.5 0 011.5 1.5V3.75A1.5 1.5 0 013 3H1.5a1.5 1.5 0 01-1.5 1.5v.75m1.5 3v.75m1.5 3v.75m1.5 3V18M9 21l-1.5-1.5m6 1.5L15 19.5m-6-1.5h6" />
                 </svg>
             </div>
             <!-- Judul Section (diubah ke text-gray-900) -->
@@ -381,12 +497,14 @@
                 </h2>
                 <!-- Paragraf (diubah ke text-gray-600) -->
                 <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
-                    Jangan tunda perjalanan Anda. Pesan tiket Anda sekarang juga dengan mudah dan aman melalui sistem pemesanan online kami.
+                    Jangan tunda perjalanan Anda. Pesan tiket Anda sekarang juga dengan mudah dan aman melalui sistem
+                    pemesanan online kami.
                 </p>
             </div>
             <!-- Tombol Aksi (diubah ke bg-sky-600 text-white) -->
             <div data-animate-delay="300" class="transition-transform-opacity">
-                <a href="{% url 'pemesanan' %}" class="px-10 py-4 text-xl font-bold text-white bg-sky-600 rounded-xl shadow-xl shadow-sky-300 hover:bg-sky-700 transition duration-300 transform hover:scale-105">
+                <a href="{% url 'pemesanan' %}"
+                    class="px-10 py-4 text-xl font-bold text-white bg-sky-600 rounded-xl shadow-xl shadow-sky-300 hover:bg-sky-700 transition duration-300 transform hover:scale-105">
                     Pesan Tiket Sekarang
                 </a>
             </div>
@@ -404,7 +522,7 @@
 -->
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        
+
         // --- LOGIKA ANIMASI SCROLL (YANG SUDAH ADA) ---
         const elementsToAnimate = document.querySelectorAll('[data-animate-delay]');
         const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
@@ -433,10 +551,10 @@
 
         // 1. Ambil semua link di navbar yang menuju ke section (#)
         const scrollLinks = document.querySelectorAll('#nav-links a[href*="#"]');
-        
+
         // 2. Ambil link "Beranda" secara spesifik
         const berandaLink = document.querySelector(`#nav-links a[href="{% url 'beranda' %}"]`);
-        
+
         // 3. Ambil semua section yang dituju
         const sections = Array.from(scrollLinks).map(link => {
             // Cek jika link.hash tidak kosong
@@ -449,7 +567,7 @@
 
         // 4. Ambil semua link di navbar (termasuk "Pemesanan", dll)
         const allNavLinks = document.querySelectorAll('#nav-links a');
-        
+
         // Fungsi untuk meng-highlight link yang aktif
         function activateLink(activeLink) {
             // Hapus status aktif dari SEMUA link
@@ -477,7 +595,7 @@
         function onScroll() {
             const navHeight = document.getElementById('navbar') ? document.getElementById('navbar').offsetHeight : 72; // Default height 72px
             // Tambah offset 100px agar link aktif sedikit sebelum section pas di atas
-            const scrollPosition = window.scrollY + navHeight + 100; 
+            const scrollPosition = window.scrollY + navHeight + 100;
 
             let currentSection = null;
 
@@ -486,7 +604,7 @@
                 if (section.offsetTop <= scrollPosition) {
                     currentSection = section;
                 } else {
-                    break; 
+                    break;
                 }
             }
 
@@ -504,10 +622,9 @@
 
         // 5. Jalankan fungsi onScroll setiap kali user melakukan scroll
         window.addEventListener('scroll', onScroll);
-        
+
         // 6. Jalankan sekali saat halaman dimuat
         onScroll();
     });
 </script>
 {% endblock %}
-
