@@ -1,6 +1,6 @@
 # main/admin.py
 from django.contrib import admin
-from .models import Rute, Kapal, Pemesanan, Pelabuhan
+from .models import Rute, Kapal, Pemesanan, Pelabuhan, Payment
 
 @admin.register(Rute)
 class RuteAdmin(admin.ModelAdmin):
@@ -28,3 +28,13 @@ class PemesananAdmin(admin.ModelAdmin):
     date_hierarchy = "tanggal"
     ordering = ("-dibuat",)
     list_per_page = 25
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = ("order_id", "pemesanan", "gross_amount", "status", "payment_type", "created_at")
+    list_filter = ("status", "payment_type", "created_at")
+    search_fields = ("order_id", "transaction_id", "pemesanan__nama")
+    readonly_fields = ("order_id", "transaction_id", "snap_token", "snap_redirect_url", "raw_notification", "created_at", "updated_at")
+    ordering = ("-created_at",)
+    list_per_page = 25
+
